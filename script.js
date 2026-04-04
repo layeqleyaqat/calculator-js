@@ -1,30 +1,20 @@
-let display = document.getElementById("display");
-let buttons = document.querySelectorAll("button");
+const display=document.getElementById("display");
+  
+function appendToDisplay(input){
+    display.value += input;
+}
+function clearDisplay(){
+    display.value="";
+}
+function calculate(){
+    try{
+        display.value=eval(display.value);
+    }
+            catch(error){
+                display.value="Error";
 
-buttons.forEach(button => {
-    button.addEventListener("click", () => {
-        let value = button.innerText;
-
-        // If error, reset on next input
-        if (display.value === "Error") {
-            display.value = "";
         }
-
-        if (value === "C") {
-            display.value = "";
-        } 
-        else if (value === "DEL") {
-            display.value = display.value.slice(0, -1);
-        } 
-        else if (value === "=") {
-            try {
-                display.value = eval(display.value);
-            } catch {
-                display.value = "Error";
-            }
-        } 
-        else {
-            display.value += value;
         }
-    });
-});
+    
+    
+
